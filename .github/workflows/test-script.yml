@@ -1,0 +1,19 @@
+name: Test Log Checker Script
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  run-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Create a dummy test log
+        run: echo "Error: Automated CI test failure" > ci_test.log
+
+      - name: Run check_errors.sh
+        run: ./check_errors.sh ci_test.log
